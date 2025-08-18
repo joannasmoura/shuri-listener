@@ -29,7 +29,7 @@ No bots. No cloud storage. Just your own cat-smart assistant on your desktop.
 
 ## Setup
 
-\`\`\`bash
+```bash
 
 # Clone the repo
 
@@ -44,7 +44,7 @@ source venv/bin/activate # Windows: venv\Scripts\activate
 # Install dependencies
 
 pip install -r requirements.txt
-\`\`\`
+```
 
 ---
 
@@ -52,9 +52,9 @@ pip install -r requirements.txt
 
 ### 1. Start the app
 
-\`\`\`bash
+```bash
 python app/main.py
-\`\`\`
+```
 
 Then visit: [http://localhost:8000](http://localhost:8000)
 
@@ -79,29 +79,29 @@ Shuri can use either OpenAI or a local model:
 
 In `.env`:
 
-\`\`\`env
+```env
 USE_OPENAI=true
 OPENAI_API_KEY=sk-...
-\`\`\`
+```
 
 ### ➤ To use **local models via Ollama**:
 
-\`\`\`env
+```env
 USE_OPENAI=false
 OLLAMA_MODEL_NAME=llama3
-\`\`\`
+```
 
 Run a model:
 
-\`\`\`bash
+```bash
 ollama run llama3
-\`\`\`
+```
 
 ---
 
 ## Project Structure
 
-\`\`\`
+```
 shuri-listener/
 ├── app/
 │ ├── main.py # FastAPI server
@@ -116,17 +116,17 @@ shuri-listener/
 ├── .gitignore
 ├── README.md
 └── requirements.txt
-\`\`\`
+```
 
 ---
 
 ## Models Supported via Ollama
 
-- \`llama3\` - Recommended
-- \`mistral\`
-- \`mixtral\`
-- \`llama2\`
-- \`gemma\`
+- `llama3` - Recommended
+- `mistral`
+- `mixtral`
+- `llama2`
+- `gemma`
 
 Install Ollama: https://ollama.com/download
 
