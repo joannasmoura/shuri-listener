@@ -1,0 +1,50 @@
+<!-- app/templates/index.html -->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Shuri Listener</title>
+  </head>
+  <body>
+    <h1>Shuri Listener</h1>
+
+    <button onclick="startRecording()">Start Recording</button>
+    <button onclick="stopRecording()">Stop Recording</button>
+    <button onclick="summarize()">Summarize</button>
+
+    <h3>Transcript:</h3>
+    <pre id="transcript"></pre>
+
+    <h3>Summary:</h3>
+    <pre id="summary"></pre>
+
+    <script>
+      let transcriptText = "";
+
+      function startRecording() {
+        fetch("/record/start", { method: "POST" });
+      }
+
+      function stopRecording() {
+        fetch("/record/stop", { method: "POST" })
+          .then((res) => res.json())
+          .then((data) => {
+            transcriptText = data.transcript;
+            document.getElementById("transcript").innerText = transcriptText;
+          });
+      }
+
+      function summarize() {
+        fetch("/summarize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ transcript: transcriptText }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            document.getElementById("summary").innerText = data.summary;
+          });
+      }
+    </script>
+  </body>
+</html>
