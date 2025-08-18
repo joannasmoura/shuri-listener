@@ -32,8 +32,9 @@ Please format the output like this:
 """
 
 if USE_OPENAI:
-    import openai
-    openai.api_key = os.getenv("OPENAI_API_KEY")
+    from openai import OpenAI
+    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
 
 
 def summarize_text(text: str) -> str:
@@ -47,13 +48,13 @@ def summarize_text(text: str) -> str:
 
     if USE_OPENAI:
         try:
-            response = openai.ChatCompletion.create(
+            response = client.chat.completions.create(
                 model="gpt-4",
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.4,
                 max_tokens=512,
             )
-            return response["choices"][0]["message"]["content"].strip()
+            return response.choices[0].message.content.strip()
         except Exception as e:
             print("❌ OpenAI summarization failed:", e)
             return f"[OpenAI error: {e}]"
