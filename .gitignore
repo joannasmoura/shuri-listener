@@ -5,8 +5,13 @@ __pycache__/
 *.pyd
 *.so
 
+# Node and React
+client/node_modules/
+client/dist/
+client/build/
+
 # Virtual environment
-venv/
+server/venv/
 .env
 .env.*
 
@@ -18,15 +23,20 @@ build/
 # FastAPI & logs
 *.log
 
-# Frontend (Electron or Tauri optional)
-node_modules/
-frontend/dist/
-*.tsbuildinfo
+# Frontend
+**/node_modules/
+**/dist/
+**/.vite/
+**/.env*
+**/.DS_Store
+**/Thumbs.db
+**/.vscode/
+**/.idea/
 
 # Audio and transcription files
-sessions/*.wav
-sessions/*.mp3
-sessions/*.flac
+server/sessions/*.wav
+server/sessions/*.mp3
+server/sessions/*.flac
 
 # Whisper models (if downloaded manually)
 whisper/models/

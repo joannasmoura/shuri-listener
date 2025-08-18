@@ -21,20 +21,20 @@ async def index(request: Request):
     return templates.TemplateResponse("index.html", {"request": request})
 
 
-@app.post("/record/start")
+@app.post("/api/record/start")
 async def start():
     start_recording()
     return JSONResponse({"status": "recording started"})
 
 
-@app.post("/record/stop")
+@app.post("/api/record/stop")
 async def stop():
     stop_recording()
     transcript = transcribe_audio()
     return JSONResponse({"status": "recording stopped", "transcript": transcript})
 
 
-@app.post("/summarize")
+@app.post("/api/summarize")
 async def summarize(request: Request):
     data = await request.json()
     transcript = data.get("transcript", "")
