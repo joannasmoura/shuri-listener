@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environment
+venv/
+.env
+.env.*
+
+# Python packaging
+*.egg-info/
+dist/
+build/
+
+# FastAPI & logs
+*.log
+
+# Frontend (Electron or Tauri optional)
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Audio and transcription files
+sessions/*.wav
+sessions/*.mp3
+sessions/*.flac
+
+# Whisper models (if downloaded manually)
+whisper/models/
+
+# LLaMA or Ollama models
+models/
+*.gguf
+
+# VSCode and IDE config
+.vscode/
+.idea/
+*.swp
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
