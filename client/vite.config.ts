@@ -5,8 +5,13 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
+    port: 5173,
     proxy: {
-      "/api": "http://localhost:8000",
+      "/api": {
+        target: "http://shuri-backend:8000", // ← Your FastAPI backend
+        changeOrigin: true,
+        secure: false,
+      },
     },
   },
 });

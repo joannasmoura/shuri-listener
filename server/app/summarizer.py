@@ -8,6 +8,7 @@ load_dotenv()
 
 USE_OPENAI = os.getenv("USE_OPENAI", "false").lower() == "true"
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL_NAME", "llama2")
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 
 # Prompt template for local LLaMA/Ollama models
 LLAMA_SUMMARY_PROMPT_TEMPLATE = """
@@ -61,7 +62,7 @@ def summarize_text(text: str) -> str:
     else:
         try:
             response = requests.post(
-                "http://localhost:11434/api/generate",
+                f"{OLLAMA_HOST}/api/generate",
                 json={
                     "model": OLLAMA_MODEL,
                     "prompt": prompt,

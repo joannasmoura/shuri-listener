@@ -2,18 +2,18 @@
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
+# from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import uvicorn
 
-from recorder import start_recording, stop_recording
-from transcriber import transcribe_audio
-from summarizer import summarize_text
+from .recorder import start_recording, stop_recording
+from .transcriber import transcribe_audio
+from .summarizer import summarize_text
 
 app = FastAPI()
 templates = Jinja2Templates(directory="app/templates")
 
-app.mount("/static", StaticFiles(directory="static"), name="static")
+# app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
 @app.get("/", response_class=HTMLResponse)

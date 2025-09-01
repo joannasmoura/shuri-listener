@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  shuri-backend:
+    build:
+      context: ./server
+    container_name: shuri-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./server/sessions:/app/sessions
+    env_file:
+      - ./server/.env
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+  shuri-frontend:
+    build:
+      context: ./client
+    container_name: shuri-frontend
+    ports:
+      - "5173:5173" # nginx serving Vite build
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
