@@ -1,0 +1,21 @@
+# docker-compose.override.yml (applied automatically when you run just `docker-compose up`)
+
+services:
+  shuri-backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    volumes:
+      - ./server/app:/app/app
+      - ./server/sessions:/app/sessions
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  shuri-frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://shuri-backend:8000

@@ -1,0 +1,23 @@
+# docker-compose.prod.yml
+
+services:
+  shuri-backend:
+    build:
+      context: ./server
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./server/sessions:/app/sessions
+    env_file:
+      - ./server/.env
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    restart: unless-stopped
+
+  shuri-frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile # production build
+    ports:
+      - "80:80"
+    restart: unless-stopped

@@ -142,6 +142,9 @@ function App() {
                   <li
                     key={s.id}
                     className="border-b border-gray-200 dark:border-gray-600 py-1"
+                    onClick={() => {
+                      setSummary(s.summary);
+                    }}
                   >
                     <div className="font-medium">{s.timestamp}</div>
                     <div className="text-gray-600 dark:text-gray-400 line-clamp-2">
