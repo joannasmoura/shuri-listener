@@ -145,7 +145,7 @@ function App() {
                   >
                     <div className="font-medium">{s.timestamp}</div>
                     <div className="text-gray-600 dark:text-gray-400 line-clamp-2">
-                      {s.summary.slice(0, 100)}...
+                      {s.summary?.slice(0, 100)}...
                     </div>
                   </li>
                 ))}
